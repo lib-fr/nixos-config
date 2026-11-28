@@ -39,13 +39,35 @@ in
   # Enable networking
   networking.networkmanager.enable = true;
   # A server needs one stable IPv6 address for its AAAA record: no rotating
-  # privacy addresses. What stays is the stable-privacy SLAAC address, fixed
-  # for a given prefix, NetworkManager connection and
-  # /var/lib/NetworkManager/secret_key.
+  # privacy addresses. What stays is the SLAAC address the eno1 profile
+  # below pins.
   networking.tempAddresses = "disabled";
   # NetworkManager reads the sysctl above only once, when it starts, and then
   # re-applies its own value to the interface: say it explicitly.
   networking.networkmanager.connectionConfig."ipv6.ip6-privacy" = 0;
+  # The address must not change: the AAAA records of cabanon.libr.fr point
+  # at it. NetworkManager's automatic "Wired connection 1" lives in /run and
+  # gets a new UUID at every boot, and the stable-privacy address is made
+  # from that UUID, so a reboot gave lbv a new address (28 November 2026).
+  # A profile of our own pins the interface identifier instead: the
+  # router's prefix, then this token, whatever the boot. The token is the
+  # address the DNS records were set to.
+  networking.networkmanager.ensureProfiles.profiles.eno1 = {
+    connection = {
+      id = "eno1";
+      type = "ethernet";
+      interface-name = "eno1";
+      autoconnect-priority = 10;
+    };
+    ethernet = { };
+    ipv4.method = "auto";
+    ipv6 = {
+      method = "auto";
+      addr-gen-mode = "eui64";
+      token = "::acd4:4fa9:9611:f92f";
+      ip6-privacy = 0;
+    };
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Paris";
