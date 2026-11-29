@@ -167,6 +167,11 @@ in
     # SSD, so a copy outside the RAID1 mirror. Kept up to date in place,
     # with no history: it still needs sending off lbv (restic).
     backup.enable = true;
+    # Space all app files may take together in Garage (Photos, Files…). The
+    # RAID1 mirror has room for far more, but the nightly backup copies every
+    # file to the SSD (/var/lib/cabanon-backup, 48 GB of files on 29 November
+    # 2026, 99 GB free): 130 GB keeps the system disk from filling.
+    filesQuotaMB = 130000;
     # AI models for apps (ADR 0027), on Ollama below: Photos tags pictures
     # with a small vision model and a text model, on the CPU, a few at a
     # time.
