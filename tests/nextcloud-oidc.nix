@@ -43,7 +43,6 @@ let
 
   idmAdminPassword = "verystrongpassword-idm-admin";
   clientSecret = "verystrongpassword-oauth2-client";
-  adminPassword = "verystrongpassword-nc-admin";
 
   # The person's Kanidm name deliberately matches a Nextcloud account that
   # already exists below. That collision is the whole point of the test.
@@ -130,7 +129,6 @@ in
         hostName = domain;
         https = true;
         config.dbtype = "sqlite";
-        config.adminpassFile = "${pkgs.writeText "nc-admin-pw" adminPassword}";
         settings.default_phone_region = "FR";
         extraApps = {
           user_oidc = pkgs.nextcloud34Packages.apps.user_oidc;
