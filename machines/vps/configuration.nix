@@ -153,7 +153,7 @@ in
   time.timeZone = "Europe/Paris";
 
   # Avoid using to much space with the logs
-  services.journald.extraConfig = "SystemMaxUse=100M";
+  services.journald.settings.Journal.SystemMaxUse = "100M";
 
   # Common config
   lib.environments.mickours.common.enable = true;
@@ -457,6 +457,12 @@ in
   #   MailServer   #
   #****************#
 
+  # Local recursive, DNSSEC-validating resolver for the mail server's DNS
+  # blocklist lookups (public resolvers get refused). nixos-mailserver
+  # enabled it implicitly until 26.11 (`localDnsResolver` removed), and
+  # /etc/resolv.conf points at it.
+  services.kresd.enable = true;
+
   mailserver = {
     enable = true;
     fqdn = "mail.libr.fr";
@@ -493,8 +499,8 @@ in
       // serviceMailAccounts;
 
     # Use imap on port 993 and smtp on 587
-    enableImap = true;
-    enableImapSsl = true;
+    listeners.imap.enable = true;
+    listeners.imaps.enable = true;
     # enableManageSieve = true;
     hierarchySeparator = "/";
 
@@ -570,7 +576,6 @@ in
     home = "/data/nextcloud";
     hostName = nextcloudFQDN;
     https = true;
-    config.adminpassFile = "/data/admin_nextcloud";
     # DB config
     # config.dbtype = "sqlite";
     config.dbtype = "pgsql";

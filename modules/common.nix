@@ -91,9 +91,10 @@ with lib;
           HISTSIZE=5000
         '';
       };
-      # Whether interactive shells should show which Nix package (if any)
-      # provides a missing command.
-      command-not-found.enable = true;
+      # command-not-found reads programs.sqlite, which only channel tarballs
+      # ship: these machines are built from the nixpkgs flake, so it never had
+      # a database, and NixOS 26.11 refuses to build without one.
+      command-not-found.enable = false;
     };
 
     # Make sudo funnier!
@@ -112,9 +113,7 @@ with lib;
     '';
 
     # Avoid journald to store GigaBytes of logs
-    services.journald.extraConfig = ''
-      SystemMaxUse=1G
-    '';
+    services.journald.settings.Journal.SystemMaxUse = lib.mkDefault "1G";
 
     # Alernate DNS resolution server to avoid French website blocking
     networking.nameservers = [

@@ -1,7 +1,7 @@
 {
   description = "NixOS machines configuration for libr.fr";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   inputs.deploy-rs = {
     url = "github:serokell/deploy-rs";
@@ -9,7 +9,7 @@
   };
 
   inputs.simple-nixos-mailserver = {
-    url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
