@@ -109,11 +109,14 @@ buildNpmPackage (finalAttrs: {
                      'webpack --node-env production'
 
     # Master declares Nextcloud 34 only, and Nextcloud disables an app whose
-    # max-version is below the server's. Every OCP/OC class the app uses is
-    # still in Nextcloud 35, so allow it there too.
+    # max-version is below the server's. Allow 35 too: its Symfony Console
+    # declares Command::execute(): int, which these commands must repeat (they
+    # all return ints already) or PHP refuses to load them.
     substituteInPlace appinfo/info.xml \
       --replace-fail '<nextcloud min-version="34" max-version="34"/>' \
                      '<nextcloud min-version="34" max-version="35"/>'
+    sed -i 's/protected function execute(InputInterface \$input, OutputInterface \$output) {/protected function execute(InputInterface $input, OutputInterface $output): int {/' \
+      lib/Command/*.php
   '';
 
   env = {
