@@ -125,13 +125,13 @@ in
 
       services.nextcloud = {
         enable = true;
-        package = pkgs.nextcloud34;
+        package = pkgs.nextcloud35;
         hostName = domain;
         https = true;
         config.dbtype = "sqlite";
         settings.default_phone_region = "FR";
         extraApps = {
-          user_oidc = pkgs.nextcloud34Packages.apps.user_oidc;
+          user_oidc = pkgs.nextcloud35Packages.apps.user_oidc;
         };
         extraAppsEnable = true;
       };

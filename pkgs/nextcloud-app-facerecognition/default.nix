@@ -107,6 +107,13 @@ buildNpmPackage (finalAttrs: {
     substituteInPlace package.json \
       --replace-fail 'webpack --node-env production --progress' \
                      'webpack --node-env production'
+
+    # Master declares Nextcloud 34 only, and Nextcloud disables an app whose
+    # max-version is below the server's. Every OCP/OC class the app uses is
+    # still in Nextcloud 35, so allow it there too.
+    substituteInPlace appinfo/info.xml \
+      --replace-fail '<nextcloud min-version="34" max-version="34"/>' \
+                     '<nextcloud min-version="34" max-version="35"/>'
   '';
 
   env = {
@@ -186,7 +193,8 @@ buildNpmPackage (finalAttrs: {
     description = "Nextcloud app that detects and groups faces in your photos";
     longDescription = ''
       Built from git master: upstream's newest release (v0.9.70) supports only
-      Nextcloud 31, while master targets Nextcloud 34.
+      Nextcloud 31, while master targets Nextcloud 34; the
+      build also allows 35.
 
       Needs the pdlib and bz2 PHP extensions at runtime, see
       services.nextcloud.phpExtraExtensions. The dlib models are available as

@@ -572,7 +572,7 @@ in
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud34;
+    package = pkgs.nextcloud35;
     home = "/data/nextcloud";
     hostName = nextcloudFQDN;
     https = true;
@@ -632,9 +632,9 @@ in
 
     extraApps = {
       # Built from upstream master rather than the appstore: the latest release
-      # (v0.9.70) is published for Nextcloud 31 only. Master declares NC 34,
-      # which matches the package above. Unlike the previous bare
-      # fetchFromGitHub, this derivation also builds the frontend, so the app's
+      # (v0.9.70) is published for Nextcloud 31 only. Master declares NC 34;
+      # the package raises that to 35 to match the server above. Unlike the
+      # previous bare fetchFromGitHub, this derivation also builds the frontend, so the app's
       # own settings pages work.
       inherit facerecognition;
       # The appstore build ships PAR-packed exiftool binaries that it copies to
@@ -644,10 +644,10 @@ in
       # occ/cron. This package patches all of those to absolute store paths
       # (and rewrites EXIFTOOL_VER to match nixpkgs' exiftool), so nothing
       # depends on PATH any more. Same version (8.1.0) as the appstore build.
-      memories = pkgs.nextcloud34Packages.apps.memories;
+      memories = pkgs.nextcloud35Packages.apps.memories;
       # OIDC login against Kanidm. Configured below, in nextcloud-setup's
       # postStart, because the provider has to be registered with `occ`.
-      user_oidc = pkgs.nextcloud34Packages.apps.user_oidc;
+      user_oidc = pkgs.nextcloud35Packages.apps.user_oidc;
     };
     extraAppsEnable = true;
     # extraApps disables the appstore UI by default; keep it on so the other
