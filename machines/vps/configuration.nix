@@ -300,6 +300,9 @@ in
       "/data/keys/kanidm-idm-admin-password" = kanidmSecret;
       "/data/keys/kanidm-persons.json" = kanidmSecret;
       "/data/keys/kanidm-oauth2-vaultwarden" = kanidmSecret;
+      # Cabanon on lbv signs people in through Kanidm (Cabanon ADR 0062);
+      # lbv holds the same secret.
+      "/data/keys/kanidm-oauth2-cabanon" = kanidmSecret;
       # kanidm pushes this as the oauth2 basic secret; nextcloud-setup gets it
       # through LoadCredential, which systemd reads as root, so it needs no
       # group of its own.
@@ -373,6 +376,10 @@ in
         nextcloud_admins = { };
         vaultwarden_users = { };
         mail_users = { };
+        # Who may sign in to Cabanon (cabanon.libr.fr, on lbv), and who
+        # administers it there; members come from kanidm-persons.json.
+        cabanon_users = { };
+        cabanon_admins = { };
       };
 
       # Names and addresses are personal data, so the roster is not in this
@@ -421,6 +428,23 @@ in
             "openid"
             "email"
             "profile"
+          ];
+        };
+
+        # Cabanon on lbv. Its core trades the code itself, with PKCE, and
+        # reads the groups claim to make cabanon_admins admins there.
+        cabanon = {
+          displayName = "Cabanon";
+          originUrl = "https://cabanon.libr.fr/api/auth/sso/callback";
+          originLanding = "https://cabanon.libr.fr/";
+          basicSecretFile = "/data/keys/kanidm-oauth2-cabanon";
+          # `ann` rather than `ann@idm.libr.fr`, as Cabanon usernames are.
+          preferShortUsername = true;
+          scopeMaps.cabanon_users = [
+            "openid"
+            "email"
+            "profile"
+            "groups"
           ];
         };
 
