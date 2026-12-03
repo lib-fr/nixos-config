@@ -115,6 +115,21 @@ with lib;
     # Avoid journald to store GigaBytes of logs
     services.journald.settings.Journal.SystemMaxUse = lib.mkDefault "1G";
 
+    # Keep only the running system and the one before it (N and N-1), then
+    # collect everything else, weekly. Boot menus list the same two.
+    nix.gc = {
+      automatic = true;
+      dates = "weekly";
+      randomizedDelaySec = "1h";
+      persistent = true;
+    };
+    systemd.services.nix-gc.preStart = ''
+      ${config.nix.package}/bin/nix-env -p /nix/var/nix/profiles/system \
+        --delete-generations +2
+    '';
+    boot.loader.systemd-boot.configurationLimit = 2;
+    boot.loader.grub.configurationLimit = 2;
+
     # Alernate DNS resolution server to avoid French website blocking
     networking.nameservers = [
       "1.1.1.1"
