@@ -163,6 +163,17 @@ in
     };
     # Garage runs here, its data on the RAID1 mirror (storage.nix).
     garage.createLocally = true;
+    # "Sign in with libr.fr" through Kanidm on the VPS (Cabanon ADR 0062):
+    # members of cabanon_users there may sign in, cabanon_admins are admins.
+    # The secret is the VPS's /data/keys/kanidm-oauth2-cabanon, copied here.
+    sso = {
+      enable = true;
+      issuer = "https://idm.libr.fr/oauth2/openid/cabanon";
+      clientId = "cabanon";
+      clientSecretFile = "/var/lib/secrets/cabanon-sso-client-secret";
+      name = "libr.fr";
+      adminGroup = "cabanon_admins";
+    };
     # Every night at 03:30 into /var/lib/cabanon-backup (ADR 0038), on the
     # SSD, so a copy outside the RAID1 mirror. Kept up to date in place,
     # with no history: it still needs sending off lbv (restic).
