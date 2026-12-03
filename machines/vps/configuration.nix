@@ -634,8 +634,8 @@ in
       # Built from upstream master rather than the appstore: the latest release
       # (v0.9.70) is published for Nextcloud 31 only. Master declares NC 34;
       # the package raises that to 35 to match the server above. Unlike the
-      # previous bare fetchFromGitHub, this derivation also builds the frontend, so the app's
-      # own settings pages work.
+      # previous bare fetchFromGitHub, this derivation also builds the
+      # frontend, so the app's own settings pages work.
       inherit facerecognition;
       # The appstore build ships PAR-packed exiftool binaries that it copies to
       # /tmp and executes; those ELFs need /lib64/ld-linux-x86-64.so.2 and
