@@ -39,15 +39,14 @@
     },
     "cabanon": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796298213,
-        "narHash": "sha256-7WsgL0Q8YH9OPPYO3iTqDKK3rGDIzjrMaCSPWTelehQ=",
+        "lastModified": 1796315328,
+        "narHash": "sha256-DpDWp/XUd6/WLX/ZJRtWB0UTUA3uWyZC5KE47U/2ev8=",
         "ref": "main",
-        "rev": "28c59a5b77dbfd7cc46cb7ffbfbaecdc5ab05331",
-        "revCount": 451,
+        "rev": "20918a805b1a6774611ed2e84f9982b5a5ff6e7e",
+        "revCount": 454,
         "type": "git",
         "url": "ssh://git@github.com/RustyShare/Cabanon"
       },
@@ -226,34 +225,18 @@
         "type": "github"
       }
     },
-    "nixpkgs-unstable": {
-      "locked": {
-        "lastModified": 1793977579,
-        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1750259320,
-        "narHash": "sha256-H8J4H2XCIMEJ5g6fZ179QfQvsc2dUqhqfBjC8RAHNRY=",
+        "lastModified": 1796208495,
+        "narHash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9ba04bda9249d5d5e5238303c9755de5a49a79c5",
+        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-25.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
