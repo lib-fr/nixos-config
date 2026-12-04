@@ -185,11 +185,20 @@ in
     filesQuotaMB = 130000;
     # AI models for apps (ADR 0027), on Ollama below: Photos tags pictures
     # with a small vision model and a text model, on the CPU, a few at a
-    # time.
+    # time. The assistant (ADR 0066) chats with mistral:7b, which called
+    # three tools right in 31 s here (qwen2.5:7b: 70 s).
     settings = {
       CABANON_AI_URL = "http://127.0.0.1:11434/v1";
-      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b";
+      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=mistral:7b";
+      # Mistral's API beside it (ADR 0066): each person chooses on their
+      # account page; jobs and those who leave it to the admin stay local.
+      CABANON_AI_HOSTED_URL = "https://api.mistral.ai/v1";
+      CABANON_AI_HOSTED_NAME = "Mistral";
+      CABANON_AI_HOSTED_MODELS = "vision-tagger=pixtral-12b-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-small-latest";
+      CABANON_AI_DEFAULT = "local";
     };
+    # The key, put there by hand (chmod 600), stays out of the Nix store.
+    ai.hostedApiKeyFile = "/var/lib/secrets/cabanon-ai-hosted-key";
     # cabanon.libr.fr resolves to lbv's global IPv6 address, which home devices
     # reach from the prefix the router delegates (a /56, one /64 per
     # subnet): open the ports to it too.
@@ -206,12 +215,15 @@ in
   # Ollama for Cabanon's AI models, on loopback only. moondream, a small
   # vision model (1.8B), describes a picture in about 30 s on this CPU;
   # qwen2.5:1.5b writes tags from that description (Photos 0.11.1).
+  # mistral:7b answers the assistant; qwen2.5:7b stays to compare with.
   services.ollama = {
     enable = true;
     host = "127.0.0.1";
     loadModels = [
       "moondream"
       "qwen2.5:1.5b"
+      "qwen2.5:7b"
+      "mistral:7b"
     ];
   };
 
