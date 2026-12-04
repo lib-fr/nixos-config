@@ -89,6 +89,21 @@
         # autoRollback = false;
       };
 
+      # Deploys lbv alone, fast: `nix run .#deploy-lbv`. deploy-rs runs
+      # `nix flake check` first, which cannot be narrowed to one node: it
+      # evaluates vps and the VM tests below too (~20 s cached, minutes after
+      # a nixpkgs bump). Building lbv's system already fails on what the
+      # deploy checks would catch, and magic rollback stays on. Deploying
+      # vps (`nix run github:serokell/deploy-rs -- .#vps`) keeps every check.
+      apps.${system}.deploy-lbv = {
+        type = "app";
+        program = toString (
+          nixpkgs.legacyPackages.${system}.writeShellScript "deploy-lbv" ''
+            exec ${deploy-rs.packages.${system}.deploy-rs}/bin/deploy --skip-checks .#lbv "$@"
+          ''
+        );
+      };
+
       # Exposed so the app can be built and its hashes refreshed on its own,
       # without going through a full nixos-rebuild:
       #   nix build .#nextcloud-app-facerecognition -L
