@@ -98,7 +98,7 @@
       apps.${system}.deploy-lbv = {
         type = "app";
         program = toString (
-          nixpkgs.legacyPackages.${system}.writeShellScript "deploy-lbv" ''
+          (import nixpkgs { inherit system; }).writeShellScript "deploy-lbv" ''
             exec ${deploy-rs.packages.${system}.deploy-rs}/bin/deploy --skip-checks .#lbv "$@"
           ''
         );
