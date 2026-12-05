@@ -163,6 +163,10 @@ in
     };
     # Garage runs here, its data on the RAID1 mirror (storage.nix).
     garage.createLocally = true;
+    # The core's own records in the PostgreSQL beside it, not SQLite: writes
+    # no longer queue up on one file. Moved with cabanon-move-to-postgres on
+    # 5 December 2026; /var/lib/cabanon/core.db is the copy from before.
+    postgresql.core = true;
     # "Sign in with libr.fr" through Kanidm on the VPS (Cabanon ADR 0062):
     # members of cabanon_users there may sign in, cabanon_admins are admins.
     # The secret is the VPS's /data/keys/kanidm-oauth2-cabanon, copied here.
