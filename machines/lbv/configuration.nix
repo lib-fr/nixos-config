@@ -194,7 +194,7 @@ in
       # account page; jobs and those who leave it to the admin stay local.
       CABANON_AI_HOSTED_URL = "https://api.mistral.ai/v1";
       CABANON_AI_HOSTED_NAME = "Mistral";
-      CABANON_AI_HOSTED_MODELS = "vision-tagger=pixtral-12b-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-small-latest";
+      CABANON_AI_HOSTED_MODELS = "vision-tagger=pixtral-12b-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-large-latest";
       CABANON_AI_DEFAULT = "local";
     };
     # The key, put there by hand (chmod 600), stays out of the Nix store.
