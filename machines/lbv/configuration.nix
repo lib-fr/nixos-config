@@ -219,6 +219,14 @@ in
   services.ollama = {
     enable = true;
     host = "127.0.0.1";
+    # 15 GB of memory for every service here: two models in memory at
+    # once, each with an 8k context, so the assistant and Photos' tagging
+    # together never reach the OOM killer (a 7B model with its default
+    # context took 10.6 GB on 2026-12-05).
+    environmentVariables = {
+      OLLAMA_MAX_LOADED_MODELS = "2";
+      OLLAMA_CONTEXT_LENGTH = "8192";
+    };
     loadModels = [
       "moondream"
       "qwen2.5:1.5b"
