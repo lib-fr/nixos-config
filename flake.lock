@@ -42,11 +42,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796568832,
-        "narHash": "sha256-1K4+L9OrKx7luaZc1kvnUKC6u8SP1UVgZBrd0ilXrSk=",
+        "lastModified": 1796576617,
+        "narHash": "sha256-rY0BKLkdxnjIFV3m+71qAal3XNW8YILX5VZwdKCpd+E=",
         "ref": "main",
-        "rev": "e36866d5643e620b98ca7bb3d957885a76968e7f",
-        "revCount": 616,
+        "rev": "729f6d561cd6a5f0bce84546373878c579c539f5",
+        "revCount": 625,
         "type": "git",
         "url": "ssh://git@github.com/RustyShare/Cabanon"
       },
