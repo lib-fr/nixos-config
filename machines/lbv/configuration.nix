@@ -206,6 +206,9 @@ in
     # Faces in photos (Cabanon ADR 0054): found by the core on this machine
     # (YuNet and SFace), for Photos' People, which each person turns on.
     ai.faces.enable = true;
+    # SearXNG on 127.0.0.1:8888 for the Assistant's web search (Cabanon
+    # ADR 0078): set its Web search engine to http://127.0.0.1:8888.
+    webSearch.enable = true;
     # cabanon.libr.fr resolves to lbv's global IPv6 address, which home devices
     # reach from the prefix the router delegates (a /56, one /64 per
     # subnet): open the ports to it too.
