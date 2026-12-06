@@ -203,6 +203,9 @@ in
     };
     # The key, put there by hand (chmod 600), stays out of the Nix store.
     ai.hostedApiKeyFile = "/var/lib/secrets/cabanon-ai-hosted-key";
+    # Faces in photos (Cabanon ADR 0054): found by the core on this machine
+    # (YuNet and SFace), for Photos' People, which each person turns on.
+    ai.faces.enable = true;
     # cabanon.libr.fr resolves to lbv's global IPv6 address, which home devices
     # reach from the prefix the router delegates (a /56, one /64 per
     # subnet): open the ports to it too.
