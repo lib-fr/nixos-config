@@ -910,31 +910,15 @@ in
     # addresses are dropped, so every IPv6 connection out timed out and
     # fell back to IPv4 (Postfix logged ~25 a day).
     tempAddresses = "disabled";
-    # A WireGuard link from lbv, for Dovecot to check Cabanon's mail tokens
-    # (below). lbv dials in; private key made by hand (chmod 400).
-    wireguard.interfaces.wg-mail = {
-      ips = [ "10.77.0.1/30" ];
-      listenPort = 51820;
-      privateKeyFile = "/data/keys/wg-mail.key";
-      peers = [
-        {
-          # lbv's /var/lib/secrets/wg-mail.key.
-          publicKey = "9ylHPO70GprtHlOWhAJUbChghGPiMwpqbBWBgISqPXc=";
-          allowedIPs = [ "10.77.0.2/32" ];
-        }
-      ];
-    };
-    firewall.allowedUDPPorts = [ 51820 ];
   };
 
   # Cabanon's Mail signs in with short tokens Cabanon gives (Cabanon ADR
   # 0080) instead of keeping people's passwords: Dovecot asks Cabanon on
-  # lbv, through wg-mail, whether a token is good and whose mailbox it
-  # opens. Passwords work as before (the declarative passdb); this passdb
-  # sees only XOAUTH2 and OAUTHBEARER, and Postfix's submission gets them
-  # through Dovecot. The URL holds the secret lbv keeps in
+  # lbv whether a token is good and whose mailbox it opens. Passwords work
+  # as before (the declarative passdb); this passdb sees only XOAUTH2 and
+  # OAUTHBEARER, and Postfix's submission gets them through Dovecot. The URL holds the secret lbv keeps in
   # /var/lib/secrets/cabanon-mail-introspection:
-  #   http://mail:SECRET@10.77.0.2:8080/api/mail-tokens/introspect
+  #   https://mail:SECRET@cabanon.libr.fr/api/mail-tokens/introspect
   # in /data/keys/cabanon-introspection-url (chmod 400, no newline).
   services.dovecot2.settings = {
     auth_mechanisms = [

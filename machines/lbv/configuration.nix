@@ -143,12 +143,11 @@ in
   # Cabanon                #
   #************************#
 
-  # Apps for the household on the local network, over HTTPS on 443 only:
+  # Apps for the household, at home and away, over HTTPS on 443 only:
   # the shell at https://cabanon.libr.fr, each app with a UI of its own at
   # https://{app}.cabanon.libr.fr, app files (S3) at s3.cabanon.libr.fr.
   # One Let's Encrypt wildcard certificate, checked through a TXT record at
-  # OVH (DNS-01), so lbv need not be reachable from the internet. PostgreSQL,
-  # Garage and Docker come with it. The first admin's password is generated
+  # OVH (DNS-01). PostgreSQL, Garage and Docker come with it. The first admin's password is generated
   # at the first start, and the OVH API keys are a secret: see the README.
   services.cabanon = {
     enable = true;
@@ -209,59 +208,18 @@ in
     # SearXNG on 127.0.0.1:8888 for the Assistant's web search (Cabanon
     # ADR 0078): set its Web search engine to http://127.0.0.1:8888.
     webSearch.enable = true;
-    # cabanon.libr.fr resolves to lbv's global IPv6 address, which home devices
-    # reach from the prefix the router delegates (a /56, one /64 per
-    # subnet): open the ports to it too.
+    # Open to the internet: people use Cabanon away from home too, and
+    # the mail server checks Mail's tokens here (Cabanon ADR 0080). Over
+    # IPv4 the router forwards 80 and 443 to 192.168.1.22.
     allowedNetworks = [
-      "10.0.0.0/8"
-      "172.16.0.0/12"
-      "192.168.0.0/16"
-      "fe80::/10"
-      "fc00::/7"
-      "2a01:cb15:8524:c400::/56"
+      "0.0.0.0/0"
+      "::/0"
     ];
     # Mail on mail.libr.fr opens people's mailboxes with Cabanon's short
-    # tokens (Cabanon ADR 0080): Dovecot on the VPS checks each one here,
-    # through wg-mail below, with this secret (also in the VPS's
+    # tokens (Cabanon ADR 0080): Dovecot on the VPS checks each one at
+    # https://cabanon.libr.fr with this secret (also in the VPS's
     # /data/keys/cabanon-introspection-url).
     mailTokens.introspectionSecretFile = "/var/lib/secrets/cabanon-mail-introspection";
-  };
-
-  # A WireGuard link to the VPS, for Dovecot's token checks only (Cabanon
-  # ADR 0080): lbv answers HTTPS to the home network alone, and the VPS
-  # cannot reach it otherwise. lbv dials out over IPv4, so the router needs
-  # no change. Private key made by hand (chmod 400), never in the store.
-  networking.wireguard.interfaces.wg-mail = {
-    ips = [ "10.77.0.2/30" ];
-    privateKeyFile = "/var/lib/secrets/wg-mail.key";
-    peers = [
-      {
-        # The VPS's /data/keys/wg-mail.key.
-        publicKey = "+H9VqT0ToRpBJOh72S0z8R3C8Q/SwoFx7V+ZZwJGFz8=";
-        allowedIPs = [ "10.77.0.1/32" ];
-        endpoint = "176.10.125.101:51820";
-        persistentKeepalive = 25;
-      }
-    ];
-  };
-  networking.networkmanager.unmanaged = [ "wg-mail" ];
-  networking.firewall.interfaces.wg-mail.allowedTCPPorts = [ 8080 ];
-  # Only the token check, only to the VPS's end of the link. On every
-  # address, so nginx starts before the link is up; the firewall opens it
-  # on wg-mail alone.
-  services.nginx.virtualHosts."mail-introspection.cabanon" = {
-    listen = [
-      {
-        addr = "0.0.0.0";
-        port = 8080;
-      }
-    ];
-    extraConfig = ''
-      allow 10.77.0.1;
-      deny all;
-    '';
-    locations."= /api/mail-tokens/introspect".proxyPass = "http://127.0.0.1:3000";
-    locations."/".return = "404";
   };
 
   # Ollama for Cabanon's AI models, on loopback only. moondream, a small
