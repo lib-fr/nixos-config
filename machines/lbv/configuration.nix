@@ -220,6 +220,48 @@ in
       "fc00::/7"
       "2a01:cb15:8524:c400::/56"
     ];
+    # Mail on mail.libr.fr opens people's mailboxes with Cabanon's short
+    # tokens (Cabanon ADR 0080): Dovecot on the VPS checks each one here,
+    # through wg-mail below, with this secret (also in the VPS's
+    # /data/keys/cabanon-introspection-url).
+    mailTokens.introspectionSecretFile = "/var/lib/secrets/cabanon-mail-introspection";
+  };
+
+  # A WireGuard link to the VPS, for Dovecot's token checks only (Cabanon
+  # ADR 0080): lbv answers HTTPS to the home network alone, and the VPS
+  # cannot reach it otherwise. lbv dials out over IPv4, so the router needs
+  # no change. Private key made by hand (chmod 400), never in the store.
+  networking.wireguard.interfaces.wg-mail = {
+    ips = [ "10.77.0.2/30" ];
+    privateKeyFile = "/var/lib/secrets/wg-mail.key";
+    peers = [
+      {
+        # The VPS's /data/keys/wg-mail.key.
+        publicKey = "+H9VqT0ToRpBJOh72S0z8R3C8Q/SwoFx7V+ZZwJGFz8=";
+        allowedIPs = [ "10.77.0.1/32" ];
+        endpoint = "176.10.125.101:51820";
+        persistentKeepalive = 25;
+      }
+    ];
+  };
+  networking.networkmanager.unmanaged = [ "wg-mail" ];
+  networking.firewall.interfaces.wg-mail.allowedTCPPorts = [ 8080 ];
+  # Only the token check, only to the VPS's end of the link. On every
+  # address, so nginx starts before the link is up; the firewall opens it
+  # on wg-mail alone.
+  services.nginx.virtualHosts."mail-introspection.cabanon" = {
+    listen = [
+      {
+        addr = "0.0.0.0";
+        port = 8080;
+      }
+    ];
+    extraConfig = ''
+      allow 10.77.0.1;
+      deny all;
+    '';
+    locations."= /api/mail-tokens/introspect".proxyPass = "http://127.0.0.1:3000";
+    locations."/".return = "404";
   };
 
   # Ollama for Cabanon's AI models, on loopback only. moondream, a small
