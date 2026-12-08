@@ -192,7 +192,7 @@ in
     # three tools right in 31 s here (qwen2.5:7b: 70 s).
     settings = {
       CABANON_AI_URL = "http://127.0.0.1:11434/v1";
-      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=mistral:7b,voice-transcriber=whisper-large-v3-turbo";
+      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=mistral:7b,voice-transcriber=cohere-transcribe-2-nano";
       # Mistral's API beside it (ADR 0066): each person chooses on their
       # account page; jobs and those who leave it to the admin stay local.
       CABANON_AI_HOSTED_URL = "https://api.mistral.ai/v1";
@@ -206,8 +206,9 @@ in
     # (YuNet and SFace), for Photos' People, which each person turns on.
     ai.faces.enable = true;
     # Speech to text for the Assistant's Speak (Cabanon ADR 0084): local
-    # recordings go to whisper.cpp on 127.0.0.1:8178 (Whisper turbo, slow
-    # on this CPU: tens of seconds), hosted ones to Mistral's Voxtral.
+    # recordings go to CrispASR on 127.0.0.1:8178 with Cohere Transcribe 2
+    # Nano (about a second; Whisper turbo took 36 s on this CPU), hosted
+    # ones to Mistral's Voxtral.
     ai.transcription.enable = true;
     # SearXNG on 127.0.0.1:8888 for the Assistant's web search (Cabanon
     # ADR 0078): set its Web search engine to http://127.0.0.1:8888.
