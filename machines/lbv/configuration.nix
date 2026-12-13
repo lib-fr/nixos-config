@@ -16,6 +16,8 @@ in
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./storage.nix
+    # Cabanon CI jobs, second to everything else here.
+    ./github-runner.nix
     ../../modules/common.nix
   ];
 
