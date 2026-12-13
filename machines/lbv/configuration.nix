@@ -250,6 +250,41 @@ in
     ];
   };
 
+  # Ollama never takes the rest of the machine to the OOM killer (it did
+  # three times on 2026-12-04/05, llama-server at 9-10.6 GB): a hard cap
+  # on its cgroup, so past it the kernel kills a model runner, not
+  # PostgreSQL or Cabanon. Measured on 2026-12-13, everything else held
+  # about 3.6 GB that cannot be dropped (1.9 GB kernel, 1.7 GB processes:
+  # Cabanon 830 MB, searx, docker, Garage, PostgreSQL 100-170 MB each);
+  # CrispASR takes 1 GB more while it transcribes and apps' backends can
+  # grow, so about 5.5 GB of the 15.5 GB stays theirs.
+  # In 10 GB: mistral:7b with its 8k context (4.2 GB of weights, 1 GB of
+  # KV cache, ~0.5 GB of buffers = 5.7 GB) beside moondream (~2.2 GB),
+  # or Photos' moondream and qwen2.5:1.5b (~3.6 GB). Two 7B models
+  # (~11 GB) do not fit: comparing qwen2.5:7b while mistral:7b is loaded
+  # gets one runner killed and its request fails, the rest stays up.
+  # MemoryHigh 1 GB below makes the kernel drop Ollama's own page cache
+  # (the model files it read, 4 GB idle) before the hard cap. No swap:
+  # quantized weights barely compress, and a model half in swap crawls.
+  # OLLAMA_MAX_LOADED_MODELS stays 2 (Photos alternates its two models
+  # per picture) and OLLAMA_KEEP_ALIVE at 5 min: the cap, not eviction,
+  # is what bounds memory.
+  systemd.services.ollama.serviceConfig = {
+    MemoryHigh = "9G";
+    MemoryMax = "10G";
+    MemorySwapMax = 0;
+  };
+
+  # Compressed swap in memory (no disk swap here: swapDevices is empty),
+  # so cold pages of the other services (Cabanon, PostgreSQL, the GNOME
+  # session) compress 2-3x under pressure instead of a process being
+  # killed. 50% of 15.5 GB is the most it may hold before compression.
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
+
   # Inject common config
   environments.mickours.common = {
     enable = true;
