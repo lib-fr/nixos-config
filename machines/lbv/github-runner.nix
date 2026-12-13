@@ -112,9 +112,11 @@ in
       ];
 
       # Rootless Podman: newuidmap and newgidmap are setuid, its containers
-      # mount, set their hostname, and keep root's capabilities in their own
+      # mount, set their hostname, unpack setgid directories, and keep root's capabilities in their own
       # user namespace; mounting their /proc needs the whole of lbv's.
       NoNewPrivileges = false;
+      # Image layers hold setgid directories (postgres: /run/postgresql).
+      RestrictSUIDSGID = false;
       CapabilityBoundingSet = lib.mkForce [ ];
       PrivateUsers = false;
       RestrictNamespaces = false;
