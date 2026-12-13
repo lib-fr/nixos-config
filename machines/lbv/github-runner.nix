@@ -158,8 +158,14 @@ in
       TasksMax = 4096;
       # When memory runs out on lbv, the kernel kills CI's processes first.
       OOMScoreAdjust = 1000;
-      # A job's leftovers (Podman's pause process) after the runner exits.
+      # After each job the runner exits and starts afresh: Podman's pause
+      # process stays behind and ignores the runner's SIGINT, so the rest of
+      # the cgroup gets SIGKILL at once (mixed), and whatever the exit, the
+      # unit comes back (the module restarts it only on success).
+      KillMode = "mixed";
       TimeoutStopSec = "30s";
+      Restart = lib.mkForce "always";
+      RestartSec = "10s";
     };
   };
   # newuidmap and newgidmap, which rootless Podman looks for on PATH.
