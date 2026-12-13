@@ -117,6 +117,10 @@ in
       NoNewPrivileges = false;
       # Image layers hold setgid directories (postgres: /run/postgresql).
       RestrictSUIDSGID = false;
+      # Files readable by others, as on any workstation: the suite mounts
+      # files into containers whose processes run as another user. The work
+      # and cache directories themselves stay 0700.
+      UMask = "0022";
       CapabilityBoundingSet = lib.mkForce [ ];
       PrivateUsers = false;
       RestrictNamespaces = false;
