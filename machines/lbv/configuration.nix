@@ -190,11 +190,15 @@ in
     filesQuotaMB = 130000;
     # AI models for apps (ADR 0027), on Ollama below: Photos tags pictures
     # with a small vision model and a text model, on the CPU, a few at a
-    # time. The assistant (ADR 0066) chats with mistral:7b, which called
-    # three tools right in 31 s here (qwen2.5:7b: 70 s).
+    # time. The assistant (ADR 0066) chats with llama3.2:3b: this CPU reads
+    # a prompt at 24 tokens/s with it, against 10 with mistral:7b, which
+    # took past Cabanon's 5 minutes on a 5,500-token conversation on
+    # 2026-12-10 (qwen3:4b: 18/s, qwen2.5:1.5b: 50/s but weak at tools).
+    # Cabanon keeps a conversation within Ollama's OLLAMA_CONTEXT_LENGTH
+    # (CABANON_AI_CONTEXT, set from it; Cabanon ADR 0095).
     settings = {
       CABANON_AI_URL = "http://127.0.0.1:11434/v1";
-      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=mistral:7b,voice-transcriber=cohere-transcribe-2-nano";
+      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=llama3.2:3b,voice-transcriber=cohere-transcribe-2-nano";
       # Mistral's API beside it (ADR 0066): each person chooses on their
       # account page; jobs and those who leave it to the admin stay local.
       CABANON_AI_HOSTED_URL = "https://api.mistral.ai/v1";
@@ -232,7 +236,7 @@ in
   # Ollama for Cabanon's AI models, on loopback only. moondream, a small
   # vision model (1.8B), describes a picture in about 30 s on this CPU;
   # qwen2.5:1.5b writes tags from that description (Photos 0.11.1).
-  # mistral:7b answers the assistant.
+  # llama3.2:3b answers the assistant.
   services.ollama = {
     enable = true;
     host = "127.0.0.1";
@@ -247,7 +251,7 @@ in
     loadModels = [
       "moondream"
       "qwen2.5:1.5b"
-      "mistral:7b"
+      "llama3.2:3b"
     ];
   };
 
@@ -259,10 +263,11 @@ in
   # Cabanon 830 MB, searx, docker, Garage, PostgreSQL 100-170 MB each);
   # CrispASR takes 1 GB more while it transcribes and apps' backends can
   # grow, so about 5.5 GB of the 15.5 GB stays theirs.
-  # In 10 GB: mistral:7b with its 8k context (4.2 GB of weights, 1 GB of
-  # KV cache, ~0.5 GB of buffers = 5.7 GB) beside moondream (~2.2 GB),
-  # or Photos' moondream and qwen2.5:1.5b (~3.6 GB). Two 7B models
-  # (~11 GB) would not fit, so mistral:7b is the only one kept.
+  # In 10 GB: llama3.2:3b with its 8k context (2 GB of weights, under 1
+  # GB of KV cache and buffers) beside moondream (~2.2 GB), or Photos'
+  # moondream and qwen2.5:1.5b (~3.6 GB). Two 7B models (~11 GB) would
+  # not fit: mistral:7b, the assistant's model until 2026-12-15, stays
+  # pulled but no longer kept.
   # MemoryHigh 1 GB below makes the kernel drop Ollama's own page cache
   # (the model files it read, 4 GB idle) before the hard cap. No swap:
   # quantized weights barely compress, and a model half in swap crawls.
