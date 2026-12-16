@@ -198,15 +198,17 @@ in
     # took past Cabanon's 5 minutes on a 5,500-token conversation on
     # 2026-12-10 (qwen3:4b: 18/s, qwen2.5:1.5b: 50/s but weak at tools).
     # Cabanon keeps a conversation within Ollama's OLLAMA_CONTEXT_LENGTH
-    # (CABANON_AI_CONTEXT, set from it; Cabanon ADR 0095).
+    # (CABANON_AI_CONTEXT, set from it; Cabanon ADR 0095). Contacts asks
+    # contacts-match whether near names are one person: the assistant's
+    # model, already loaded, rather than a third one in memory.
     settings = {
       CABANON_AI_URL = "http://127.0.0.1:11434/v1";
-      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=llama3.2:3b,voice-transcriber=cohere-transcribe-2-nano";
+      CABANON_AI_MODELS = "vision-tagger=moondream,tag-writer=qwen2.5:1.5b,assistant-chat=llama3.2:3b,voice-transcriber=cohere-transcribe-2-nano,contacts-match=llama3.2:3b";
       # Mistral's API beside it (ADR 0066): each person chooses on their
       # account page; jobs and those who leave it to the admin stay local.
       CABANON_AI_HOSTED_URL = "https://api.mistral.ai/v1";
       CABANON_AI_HOSTED_NAME = "Mistral";
-      CABANON_AI_HOSTED_MODELS = "vision-tagger=pixtral-12b-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-large-latest,voice-transcriber=voxtral-mini-latest";
+      CABANON_AI_HOSTED_MODELS = "vision-tagger=pixtral-12b-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-large-latest,voice-transcriber=voxtral-mini-latest,contacts-match=mistral-small-latest";
       CABANON_AI_DEFAULT = "local";
     };
     # The key, put there by hand (chmod 600), stays out of the Nix store.
