@@ -208,7 +208,10 @@ in
       # account page; jobs and those who leave it to the admin stay local.
       CABANON_AI_HOSTED_URL = "https://api.mistral.ai/v1";
       CABANON_AI_HOSTED_NAME = "Mistral";
-      CABANON_AI_HOSTED_MODELS = "vision-tagger=pixtral-12b-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-large-latest,voice-transcriber=voxtral-mini-latest,contacts-match=mistral-small-latest";
+      # Checked against Mistral's /v1/models on 2026-12-16: pixtral-12b is
+      # gone (mistral-small sees images), voxtral-mini-latest retires on
+      # 2027-02-28 (voxtral-mini-transcribe-3 replaces it).
+      CABANON_AI_HOSTED_MODELS = "vision-tagger=mistral-small-latest,tag-writer=mistral-small-latest,assistant-chat=mistral-large-latest,voice-transcriber=voxtral-mini-transcribe-3,contacts-match=mistral-small-latest";
       CABANON_AI_DEFAULT = "local";
     };
     # The key, put there by hand (chmod 600), stays out of the Nix store.
