@@ -6,8 +6,11 @@
 #
 # The array was created by hand, once (whole disks, no partition table):
 #   mdadm --create /dev/md/data --level=1 --raid-devices=2 --bitmap=internal \
-#     --homehost=lbv --name=data /dev/sdb /dev/sdd
+#     --homehost=lbv --name=data \
+#     /dev/disk/by-id/ata-WDC_WD10S21X-24R1BT0-SSHD-8GB_WD-WX21A84157UP \
+#     /dev/disk/by-id/ata-HGST_HTS721010A9E630_JR10006PHB1Y0E
 #   mkfs.xfs -L garage-data /dev/md/data
+# Never /dev/sdX: the letters change from one boot to the next.
 # Replacing a failed disk: see the README.
 { pkgs, ... }:
 let

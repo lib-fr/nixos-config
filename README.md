@@ -143,10 +143,22 @@ Les données de Garage (`/srv/garage-data`) sont sur un miroir md RAID1 de deux
 disques de 1 To, formaté en XFS ; ses métadonnées restent sur le SSD
 (`/var/lib/garage/meta`). Tout est déclaré dans `machines/lbv/storage.nix`.
 
+Les lettres (`/dev/sdb`, `/dev/sdc`…) changent d'un démarrage à l'autre : le
+système monte tout par UUID, et les commandes ci-dessous désignent les disques
+par `/dev/disk/by-id/` (modèle et numéro de série, celui de l'étiquette).
+
+| Disque (`/dev/disk/by-id/…`) | Rôle |
+| --- | --- |
+| `ata-CT240BX500SSD1_2123E5A6EE7B` | SSD, système |
+| `ata-WDC_WD10S21X-24R1BT0-SSHD-8GB_WD-WX21A84157UP` | miroir |
+| `ata-HGST_HTS721010A9E630_JR10006PHB1Y0E` | miroir |
+| `ata-WDC_WD1003FZEX-00MK2A0_WD-WCC3F2YN4NYU` | hors du miroir, **en panne** (993 secteurs illisibles le 22 décembre 2026) : à remplacer |
+
 ```sh
 cat /proc/mdstat                 # [UU] = les deux disques sont bons
 mdadm --detail /dev/md/data
-smartctl -a /dev/sdX             # Current_Pending_Sector, Offline_Uncorrectable
+ls -l /dev/disk/by-id/ | grep -v part       # quelle lettre a chaque disque
+smartctl -a /dev/disk/by-id/ata-…           # Current_Pending_Sector, Offline_Uncorrectable
 ```
 
 ### Alertes par courriel
@@ -169,9 +181,11 @@ mdadm --monitor --scan --test --oneshot     # un courriel de test par grappe
 
 ```sh
 mdadm --detail /dev/md/data                 # repérer le disque « faulty »
-mdadm /dev/md/data --fail /dev/sdX --remove /dev/sdX
-# éteindre, changer le disque (noter le numéro de série : smartctl -i), rallumer
-mdadm /dev/md/data --add /dev/sdY           # disque entier, ≥ 931,5 Gio
+ls -l /dev/disk/by-id/ | grep -v part       # son nom stable, avec le numéro de série
+ANCIEN=/dev/disk/by-id/ata-…
+mdadm /dev/md/data --fail $ANCIEN --remove $ANCIEN
+# éteindre, changer le disque portant ce numéro de série, rallumer
+mdadm /dev/md/data --add /dev/disk/by-id/ata-…   # le nouveau, entier, ≥ 931,5 Gio
 watch cat /proc/mdstat                      # reconstruction : ~2 à 3 h
 ```
 
