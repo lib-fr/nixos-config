@@ -239,6 +239,46 @@ in
     # https://cabanon.libr.fr with this secret (also in the VPS's
     # /data/keys/cabanon-introspection-url).
     mailTokens.introspectionSecretFile = "/var/lib/secrets/cabanon-mail-introspection";
+    # Code (Cabanon ADR 0104, docs/admins/code.md): an agent writes apps,
+    # its worker builds them here and publishes them in a registry on
+    # 127.0.0.1:5000, from which Cabanon installs them.
+    registry.enable = true;
+    code = {
+      enable = true;
+      agent = {
+        preset = "claude";
+        # A key of its own, with a spending limit: the agent sees it.
+        credentialFile = "/var/lib/secrets/cabanon-code-agent";
+      };
+      # The account code-agent, not an admin: a token for Code only, and a
+      # device for Git only.
+      tokenFile = "/var/lib/secrets/cabanon-code-token";
+      gitUsername = "code-agent";
+      gitPasswordFile = "/var/lib/secrets/cabanon-code-git";
+      slice = "builds.slice";
+    };
+  };
+
+  # The worker waits for its three secrets, put there by hand (root, 0400);
+  # then: systemctl start cabanon-code
+  systemd.services.cabanon-code.unitConfig.ConditionPathExists = [
+    "/var/lib/secrets/cabanon-code-agent"
+    "/var/lib/secrets/cabanon-code-token"
+    "/var/lib/secrets/cabanon-code-git"
+  ];
+
+  # Code's worker compiles: at most what the CI runner alone may use, three
+  # of the four cores and 7 GB. The runner belongs here too, so that both
+  # together stay within it. Not yet: its GitHub token is refused (401,
+  # 2026-12-22), so restarting it fails, which rolls a deployment back. Once
+  # it has a new token, add:
+  #   systemd.services.github-runner-cabanon.serviceConfig.Slice = "builds.slice";
+  systemd.slices.builds.sliceConfig = {
+    CPUWeight = 10;
+    CPUQuota = "300%";
+    MemoryHigh = "5G";
+    MemoryMax = "7G";
+    MemorySwapMax = "2G";
   };
 
   # Ollama for Cabanon's AI models, on loopback only. moondream, a small
