@@ -168,6 +168,10 @@ in
       RestartSec = "10s";
     };
   };
+  # A deployment leaves the runner alone: a restart would kill the job it
+  # runs, and roll the deployment back when GitHub refuses the token. It
+  # starts afresh after each job, on the new version by itself.
+  systemd.services.github-runner-cabanon.restartIfChanged = false;
   # newuidmap and newgidmap, which rootless Podman looks for on PATH.
   systemd.services.github-runner-cabanon.path = [ "/run/wrappers" ];
 }

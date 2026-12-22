@@ -32,6 +32,11 @@ in
 
   # Let's Encrypt account contact.
   security.acme.defaults.email = "admin@libr.fr";
+  # Where lego looks up the DNS zone for its TXT record. By itself it takes
+  # /etc/resolv.conf's servers: while a deployment restarts the network, the
+  # router is away and 9.9.9.9 refuses, which rolled one back (22 December
+  # 2026).
+  security.acme.defaults.dnsResolver = "1.1.1.1:53";
 
   # Shown in mails from mdadm and smartd: "lbv", DNS domain "libr.fr". Also
   # adds "lbv.libr.fr lbv" to /etc/hosts so `hostname -f` resolves.
@@ -191,6 +196,8 @@ in
     # guards Garage's RAID1 mirror (/srv/garage-data, 931 GB, about 190 GB
     # used on 15 December 2026): 300 GB leaves room for the other apps.
     filesQuotaMB = 300000;
+    # The App store offers the packages copied there that are not installed.
+    appPackagesDir = "/var/lib/cabanon-packages";
     # AI models for apps (ADR 0027), on Ollama below: Photos tags pictures
     # with a small vision model and a text model, on the CPU, a few at a
     # time. The assistant (ADR 0066) chats with llama3.2:3b: this CPU reads
