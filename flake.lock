@@ -65,11 +65,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1796144465,
-        "narHash": "sha256-+6Ox2II8xsxBLgtvJ2i7Ho+6wB1tISVt3MfhS0BmlEA=",
+        "lastModified": 1797272072,
+        "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
         "owner": "serokell",
         "repo": "deploy-rs",
-        "rev": "dcc5dde3edaccd5accc6d1e99f1cccd8718fffc3",
+        "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
         "type": "github"
       },
       "original": {
@@ -175,11 +175,11 @@
     "my_dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1794391821,
-        "narHash": "sha256-/NYG3H5mglrHnnA/V1zytsmZGMYIvxw9rX9b4e08aKk=",
+        "lastModified": 1797158260,
+        "narHash": "sha256-tBuH0mlnI8SM7iY09/rY2XGcfhyVW6tc0id1lOyE088=",
         "owner": "mickours",
         "repo": "dotfiles",
-        "rev": "8eff258b4b0485e33c3daab88d00ef0e01759206",
+        "rev": "9bc5fb56667f1a3dde3474cb0fe07ed43928fd7e",
         "type": "github"
       },
       "original": {
@@ -259,11 +259,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1796208495,
-        "narHash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k=",
+        "lastModified": 1797808816,
+        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
         "type": "github"
       },
       "original": {
@@ -315,11 +315,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795609715,
-        "narHash": "sha256-rtuTIn0qsulbG+NJceecqgAa10R3bbgFjKEYVmZmBwI=",
+        "lastModified": 1797329572,
+        "narHash": "sha256-jdTfZKcLgeGhP8NrWz967x0cJQwiHUkpcLQPB7lY/rY=",
         "owner": "simple-nixos-mailserver",
         "repo": "nixos-mailserver",
-        "rev": "b264a0d7ed2120beecb251f6200cefdba7558e34",
+        "rev": "e4ab306dd8e26b61918229b21b451249f4776227",
         "type": "gitlab"
       },
       "original": {
