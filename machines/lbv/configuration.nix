@@ -252,27 +252,12 @@ in
     registry.enable = true;
     code = {
       enable = true;
-      agent = {
-        preset = "claude";
-        # A key of its own, with a spending limit: the agent sees it.
-        credentialFile = "/var/lib/secrets/cabanon-code-agent";
-      };
-      # The account code-agent, not an admin: a token for Code only, and a
-      # device for Git only.
-      tokenFile = "/var/lib/secrets/cabanon-code-token";
-      gitUsername = "code-agent";
-      gitPasswordFile = "/var/lib/secrets/cabanon-code-git";
+      # Claude Code, each admin with their own account, and the worker
+      # connected from Code with a click: no secret here (Cabanon ADR 0106).
+      agent.preset = "claude";
       slice = "builds.slice";
     };
   };
-
-  # The worker waits for its three secrets, put there by hand (root, 0400);
-  # then: systemctl start cabanon-code
-  systemd.services.cabanon-code.unitConfig.ConditionPathExists = [
-    "/var/lib/secrets/cabanon-code-agent"
-    "/var/lib/secrets/cabanon-code-token"
-    "/var/lib/secrets/cabanon-code-git"
-  ];
 
   # Code's worker compiles: at most what the CI runner alone may use, three
   # of the four cores and 7 GB. The runner belongs here too, so that both
