@@ -22,8 +22,6 @@
   # inputs.leProjetDeVieInput.url = "git+file:///home/mickours/Projects/le-projet-de-vie-libr";
   inputs.leProjetDeVieInput.url = "github:mickours/le-projet-de-vie-web-site";
 
-  inputs.bgremove.url = "github:lib-fr/bgremove/main";
-
   # Cabanon on lbv (a private repository, hence over SSH). Not following nixpkgs: the flake builds it with its
   # own pinned nixpkgs-unstable (Rust edition 2024, Spin 4).
   inputs.cabanon.url = "git+ssh://git@github.com/lib-fr/Cabanon?ref=main";
@@ -42,7 +40,6 @@
       deploy-rs,
       my_dotfiles,
       leProjetDeVieInput,
-      bgremove,
       repartition-classes,
       cabanon,
       ...
@@ -61,7 +58,6 @@
             ./machines/vps/configuration.nix
             simple-nixos-mailserver.nixosModules.mailserver
             leProjetDeVieInput.nixosModules.default
-            bgremove.nixosModules.default
             repartition-classes.nixosModules.default
           ];
         };

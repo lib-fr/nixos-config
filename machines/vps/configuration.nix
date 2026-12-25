@@ -194,7 +194,7 @@ in
       };
 
       # Without a vhost of their own, these names fell through to the first
-      # one (bgremove) and got its certificate. This also serves the HTTP-01
+      # one and got its certificate. This also serves the HTTP-01
       # challenges of the `libr.fr` certificate, which Postfix and Dovecot use.
       "libr.fr" = {
         serverAliases = [
@@ -205,9 +205,6 @@ in
         forceSSL = true;
         root = ./www;
       };
-
-      "bgremove.libr.fr".forceSSL = true;
-      "bgremove.libr.fr".enableACME = true;
 
       "${bitwardenFQDN}".enableACME = true;
 
@@ -821,25 +818,6 @@ in
     environment = {
       NEXTCLOUD_CONFIG_DIR = "/data/nextcloud/config";
     };
-  };
-
-  services.bgremove = {
-    enable = true;
-    port = 8001; # le-projet-de-vie's gunicorn hardcodes 127.0.0.1:8000
-    nginx = {
-      enable = true;
-      fqdn = "bgremove.libr.fr";
-      # enableACME = true; # Let's Encrypt cert + force HTTPS (default false)
-    };
-    maxConcurrency = 1;
-    maxPixels = 12000000;
-    maxQueue = 4;
-    maxUploadMB = 15;
-    threads = 2; # match your vCPU count
-
-    memoryHigh = "1400M";
-    memoryMax = "1600M";
-    memorySwapMax = "512M";
   };
 
   services.repartition-classes = {

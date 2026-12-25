@@ -81,7 +81,6 @@ in
         conditions = [ "[DNS_RCODE] == NOERROR" ];
       };
       "Le projet de vie" = http "http://127.0.0.1:8000/" 200;
-      "Bgremove" = http "http://127.0.0.1:8001/" 200;
       "Repartition des classes" = http "http://127.0.0.1:5000/" 200;
     };
     public = {
@@ -93,7 +92,6 @@ in
       "Mail envoi (SMTPS)" = tls "mail.libr.fr:465";
       "Mail lecture (IMAPS)" = tls "mail.libr.fr:993";
       "Le projet de vie" = https "https://le-projet-de-vie.libr.fr/" 200;
-      "Bgremove" = https "https://bgremove.libr.fr/" 200;
       "Repartition des classes" = https "https://repartition.libr.fr/" 200;
       "Site jeme" = https "https://jeme.libr.fr/" 200;
       "Site michaelmercier.fr" = http "http://michaelmercier.fr/" 200;
