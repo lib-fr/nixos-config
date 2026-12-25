@@ -9,13 +9,13 @@
       "locked": {
         "lastModified": 1789318555,
         "narHash": "sha256-X81Ps9RamWeMqCjF1wbH9imV2EdtgWI3RJwbIH3R+hg=",
-        "owner": "RustyShare",
+        "owner": "lib-fr",
         "repo": "bgremove",
         "rev": "4a90cb4d372a02a8f9c5634c513532b59d97f317",
         "type": "github"
       },
       "original": {
-        "owner": "RustyShare",
+        "owner": "lib-fr",
         "ref": "main",
         "repo": "bgremove",
         "type": "github"

@@ -22,7 +22,7 @@
   # inputs.leProjetDeVieInput.url = "git+file:///home/mickours/Projects/le-projet-de-vie-libr";
   inputs.leProjetDeVieInput.url = "github:mickours/le-projet-de-vie-web-site";
 
-  inputs.bgremove.url = "github:RustyShare/bgremove/main";
+  inputs.bgremove.url = "github:lib-fr/bgremove/main";
 
   # Cabanon on lbv (a private repository, hence over SSH). Not following nixpkgs: the flake builds it with its
   # own pinned nixpkgs-unstable (Rust edition 2024, Spin 4).
