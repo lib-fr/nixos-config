@@ -226,7 +226,7 @@ de secours : ne pas attendre pour remplacer un disque.
 ## CI de Cabanon sur lbv (runner GitHub Actions)
 
 `machines/lbv/github-runner.nix` : un runner GitHub Actions pour
-`RustyShare/Cabanon` (label `cabanon-ci`), éphémère (réenregistré et vidé à
+`lib-fr/Cabanon` (label `cabanon-ci`), éphémère (réenregistré et vidé à
 chaque job), sous l'utilisateur `cabanon-ci`, un job à la fois, en priorité
 minimale, sur 3 cœurs au plus et 7 Go de mémoire au plus. Seuls les caches
 (Cargo, rustup, sccache, pnpm, Go, images Podman) restent, dans
@@ -235,7 +235,7 @@ minimale, sur 3 cœurs au plus et 7 Go de mémoire au plus. Seuls les caches
 Le runner se réenregistre à chaque job : il lui faut un jeton d'accès
 personnel *fine-grained* (pas un jeton d'enregistrement, valable une heure),
 créé sur <https://github.com/settings/personal-access-tokens/new> :
-propriétaire `RustyShare`, dépôt `RustyShare/Cabanon` seul, permission
+propriétaire `lib-fr`, dépôt `lib-fr/Cabanon` seul, permission
 *Administration : Read and write* (rien d'autre), expiration la plus longue
 permise (à renouveler avant qu'il expire : le runner s'arrête alors).
 

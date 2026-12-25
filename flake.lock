@@ -48,12 +48,12 @@
         "rev": "119354333aa1524f44fe4d8fd282471274a56023",
         "revCount": 895,
         "type": "git",
-        "url": "ssh://git@github.com/RustyShare/Cabanon"
+        "url": "ssh://git@github.com/lib-fr/Cabanon"
       },
       "original": {
         "ref": "main",
         "type": "git",
-        "url": "ssh://git@github.com/RustyShare/Cabanon"
+        "url": "ssh://git@github.com/lib-fr/Cabanon"
       }
     },
     "deploy-rs": {

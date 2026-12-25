@@ -26,7 +26,7 @@
 
   # Cabanon on lbv (a private repository, hence over SSH). Not following nixpkgs: the flake builds it with its
   # own pinned nixpkgs-unstable (Rust edition 2024, Spin 4).
-  inputs.cabanon.url = "git+ssh://git@github.com/RustyShare/Cabanon?ref=main";
+  inputs.cabanon.url = "git+ssh://git@github.com/lib-fr/Cabanon?ref=main";
 
   # Répartition des élèves en classes (dépôt local, pas encore poussé)
   inputs.repartition-classes = {

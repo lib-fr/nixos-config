@@ -1,4 +1,4 @@
-# A GitHub Actions runner for Cabanon's CI (github.com/RustyShare/Cabanon):
+# A GitHub Actions runner for Cabanon's CI (github.com/lib-fr/Cabanon):
 # GitHub's own runners stopped on the account's spending limit (6 December
 # 2026), and lbv is idle most of the time. Cabanon's .github/workflows pick
 # it by its label, `cabanon-ci`, and run everything in `nix develop`.
@@ -21,7 +21,7 @@
 # Garage want their passwords. The repository is private; workflows still
 # refuse pull requests from forks on this runner.
 #
-# The token: a fine-grained personal access token for RustyShare/Cabanon
+# The token: a fine-grained personal access token for lib-fr/Cabanon
 # alone, with "Administration: Read and write" (the runner registers itself
 # anew for every job), in /var/lib/secrets/github-runner-cabanon (root, 0400).
 # See the README.
@@ -61,7 +61,7 @@ in
 
   services.github-runners.cabanon = {
     enable = true;
-    url = "https://github.com/RustyShare/Cabanon";
+    url = "https://github.com/lib-fr/Cabanon";
     tokenFile = "/var/lib/secrets/github-runner-cabanon";
     name = "lbv";
     extraLabels = [ "cabanon-ci" ];
