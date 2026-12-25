@@ -10,6 +10,11 @@
 #
 # Not Gatus' own `remote.instances`: its answer includes what it fetched
 # itself, so two servers reading each other would never stop.
+#
+# Alerts go to phones through an ntfy on each server, which the ntfy app
+# subscribes to (topic `alertes` of both): no third party, and a server that
+# is down is announced by the other. Copied checks raise none, the server
+# they come from does.
 {
   config,
   lib,
@@ -37,12 +42,36 @@ let
     ] (lib.genList (_: "-") 8) (lib.toLower s);
   keyOf = group: name: "${sanitize group}_${sanitize name}";
 
+  alertTopic = "alertes";
+
+  # Failing three times in a row, then passing twice.
+  alert = priority: [
+    {
+      type = "ntfy";
+      failure-threshold = 3;
+      success-threshold = 2;
+      send-on-resolved = true;
+      provider-override = { inherit priority; };
+    }
+  ];
+  loud = 4;
+  # Shown, without sound or vibration.
+  silent = 2;
+  # A server that is down fails all its public checks at once: these ring,
+  # the others follow in silence.
+  ringing = [
+    "Connexion IPv4"
+    "Connexion IPv6"
+    "Page de statut"
+  ];
+
   # The page is public: no addresses of what listens on loopback.
   localCheck =
     server: name: check:
     {
       inherit name;
       group = localGroup server;
+      alerts = alert loud;
       inherit (cfg) interval;
       ui = {
         hide-url = true;
@@ -58,6 +87,7 @@ let
     {
       inherit name;
       group = fromGroup server from;
+      alerts = alert (if lib.elem name ringing then loud else silent);
       inherit (cfg) interval;
     }
     // check;
@@ -98,6 +128,16 @@ in
       default = 8090;
       description = "The port Gatus listens on, on 127.0.0.1.";
     };
+    ntfyPort = mkOption {
+      type = types.port;
+      default = 2586;
+      description = "The port ntfy listens on, on 127.0.0.1.";
+    };
+    virtualHost = mkOption {
+      type = types.str;
+      default = "status.libr.fr";
+      description = "The nginx virtual host phones read alerts from.";
+    };
     interval = mkOption {
       type = types.str;
       default = "1m";
@@ -136,6 +176,11 @@ in
           description = "État des services de libr.fr, vu de chaque serveur";
           default-sort-by = "group";
         };
+        alerting.ntfy = {
+          topic = alertTopic;
+          url = "http://127.0.0.1:${toString cfg.ntfyPort}";
+          click = "https://${cfg.self}.libr.fr";
+        };
         endpoints =
           lib.mapAttrsToList (localCheck cfg.self) (checksOf cfg.self).local
           ++ lib.mapAttrsToList (publicCheck cfg.peer cfg.self) (checksOf cfg.peer).public
@@ -143,6 +188,32 @@ in
           ++ lib.mapAttrsToList (copiedCheck (fromGroup cfg.self cfg.peer)) (checksOf cfg.self).public;
       };
     };
+
+    services.ntfy-sh = {
+      enable = true;
+      settings = {
+        base-url = "https://${cfg.self}.libr.fr";
+        listen-http = "127.0.0.1:${toString cfg.ntfyPort}";
+        behind-proxy = true;
+        web-root = "disable";
+        # A phone that was offline gets what it missed.
+        cache-duration = "24h";
+      };
+    };
+    # Reading only: the alerts say no more than the public page, but only
+    # Gatus, on loopback, may send some. ntfy also publishes on GET
+    # (/alertes/publish), hence the list of paths.
+    services.nginx.virtualHosts.${cfg.virtualHost}.locations."~ ^/${alertTopic}/(json|sse|raw|ws|auth)$" =
+      {
+        proxyPass = "http://127.0.0.1:${toString cfg.ntfyPort}";
+        proxyWebsockets = true;
+        extraConfig = ''
+          limit_except GET { deny all; }
+          proxy_buffering off;
+          proxy_read_timeout 10m;
+        '';
+      };
+    systemd.services.ntfy-sh.serviceConfig.MemoryMax = "100M";
 
     # Never at the expense of what it watches (the VPS has 2 GB of memory).
     systemd.services.gatus.serviceConfig.MemoryMax = "200M";

@@ -120,6 +120,20 @@ service, puis déployer les **deux** serveurs. Si un serveur est injoignable,
 ses vérifications recopiées passent aussi au rouge ; « Page de statut » dit si
 c'est lui ou seulement un service.
 
+### Alertes sur le téléphone
+
+Chaque serveur envoie ses alertes par son propre ntfy, sans service tiers : si
+l'un tombe, l'autre prévient. Une alerte part après trois échecs de suite, et
+une autre au retour à la normale. Dans l'application ntfy (Android, F-Droid ou
+Play Store), s'abonner au sujet `alertes` en cochant « Utiliser un autre
+serveur », **une fois par serveur** :
+
+- `https://vps.libr.fr`
+- `https://lbv.libr.fr`
+
+La lecture est publique, comme la page ; seul Gatus peut envoyer. Pour essayer,
+depuis un serveur : `curl -d "Essai" http://127.0.0.1:2586/alertes`.
+
 Chez OVH, `status.libr.fr` a les adresses A et AAAA des deux serveurs, et
 `lbv.libr.fr` les mêmes que `cabanon.libr.fr`.
 
