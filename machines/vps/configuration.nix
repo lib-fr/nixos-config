@@ -229,6 +229,14 @@ in
         locations."/".proxyPass = "http://127.0.0.1:${toString config.services.librStatus.port}";
       };
 
+      # Background removal moved to Cabanon on lbv: old links lead to its page
+      # for anyone. Temporary, so that browsers do not remember it for good.
+      "bgremove.libr.fr" = {
+        forceSSL = true;
+        enableACME = true;
+        locations."/".return = "302 https://bgremove.cabanon.libr.fr/public/";
+      };
+
       "michaelmercier.fr" = {
         locations."/" = {
           root = "/data/public/mmercier/website";
