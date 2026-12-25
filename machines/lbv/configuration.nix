@@ -19,6 +19,7 @@ in
     # Cabanon CI jobs, second to everything else here.
     ./github-runner.nix
     ../../modules/common.nix
+    ../../modules/status.nix
   ];
 
   nix.settings.experimental-features = [
@@ -257,6 +258,36 @@ in
       agent.preset = "claude";
       slice = "builds.slice";
     };
+  };
+
+  #************************#
+  # Status page            #
+  #************************#
+
+  # https://status.libr.fr is on lbv and the VPS both, and lbv's own page is
+  # at https://lbv.libr.fr: see modules/status.nix.
+  services.librStatus = {
+    enable = true;
+    self = "lbv";
+    peer = "vps";
+  };
+  # Through a TXT record like Cabanon's: status.libr.fr has the addresses of
+  # two servers, and a check over HTTP could reach the other one.
+  security.acme.certs."status.libr.fr" = {
+    dnsProvider = "ovh";
+    environmentFile = "/var/lib/secrets/ovh-dns.env";
+    extraDomainNames = [ "lbv.libr.fr" ];
+    group = config.services.nginx.group;
+  };
+  services.nginx.virtualHosts."status.libr.fr" = {
+    serverAliases = [ "lbv.libr.fr" ];
+    useACMEHost = "status.libr.fr";
+    forceSSL = true;
+    locations."/".proxyPass = "http://127.0.0.1:${toString config.services.librStatus.port}";
+    # The VPS's certificate is checked over HTTP, and Let's Encrypt may ask
+    # lbv: pass it on. By address: nginx does not start when it cannot
+    # resolve a name, and Cabanon would go down with it.
+    locations."^~ /.well-known/acme-challenge/".proxyPass = "http://176.10.125.101";
   };
 
   # Code's worker compiles: at most what the CI runner alone may use, three

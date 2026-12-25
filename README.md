@@ -106,6 +106,23 @@ link-local et ULA). Depuis l'extérieur, passer par un tunnel SSH —
 
 [kp]: https://github.com/oddlama/kanidm-provision#json-schema
 
+## Page de statut (status.libr.fr)
+
+Chaque serveur fait tourner Gatus, vérifie ses propres services et ceux de
+l'autre à travers internet, et recopie les résultats de l'autre : les deux
+pages montrent la même chose, et chacune survit à la panne de l'autre serveur.
+
+- <https://status.libr.fr> : l'un ou l'autre serveur ;
+- <https://vps.libr.fr> et <https://lbv.libr.fr> : la page d'un serveur précis.
+
+Les vérifications sont dans `lib/status-checks.nix` : y ajouter chaque nouveau
+service, puis déployer les **deux** serveurs. Si un serveur est injoignable,
+ses vérifications recopiées passent aussi au rouge ; « Page de statut » dit si
+c'est lui ou seulement un service.
+
+Chez OVH, `status.libr.fr` a les adresses A et AAAA des deux serveurs, et
+`lbv.libr.fr` les mêmes que `cabanon.libr.fr`.
+
 ## Cabanon sur lbv : certificat wildcard (DNS-01 chez OVH)
 
 Cabanon sert `cabanon.libr.fr`, `*.cabanon.libr.fr` (une application par nom)

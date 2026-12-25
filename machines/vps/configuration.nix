@@ -123,6 +123,7 @@ in
     ./hardware-configuration.nix
     # Common config
     ../../modules/common.nix
+    ../../modules/status.nix
   ];
 
   services.le-projet-de-vie = {
@@ -223,6 +224,14 @@ in
         };
       };
 
+      # The status page, on lbv too: see modules/status.nix.
+      "status.libr.fr" = {
+        serverAliases = [ "vps.libr.fr" ];
+        forceSSL = true;
+        enableACME = true;
+        locations."/".proxyPass = "http://127.0.0.1:${toString config.services.librStatus.port}";
+      };
+
       "michaelmercier.fr" = {
         locations."/" = {
           root = "/data/public/mmercier/website";
@@ -249,6 +258,12 @@ in
         };
       };
     };
+  };
+
+  services.librStatus = {
+    enable = true;
+    self = "vps";
+    peer = "lbv";
   };
 
   #*******************************#

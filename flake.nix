@@ -128,6 +128,11 @@
             nextcloud-oidc =
               (import nixpkgs { inherit system; }).testers.runNixOSTest
                 ./tests/nextcloud-oidc.nix;
+
+            # Two servers watching each other, as lbv and vps do for the status
+            # page: a stopped service shows on both, a lost server on the other.
+            #   nix build .#checks.x86_64-linux.status -L
+            status = (import nixpkgs { inherit system; }).testers.runNixOSTest ./tests/status.nix;
           };
         };
       # Enable autoformat
