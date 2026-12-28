@@ -21,11 +21,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798332996,
-        "narHash": "sha256-m1TeZGuo/Ul+gfY8jPUyiCVh86n5u/Xa5sCXsyczrss=",
+        "lastModified": 1798455627,
+        "narHash": "sha256-DAJzo3i7pV+OEuEHaivEenMAEGVj9+rCu68JLGfjutc=",
         "ref": "main",
-        "rev": "d943bf4e32fa193a4d7fce99dea241eb3e6b1cd8",
-        "revCount": 912,
+        "rev": "437e5645543e02f52a8ff54b44169621384a39d4",
+        "revCount": 919,
         "type": "git",
         "url": "ssh://git@github.com/lib-fr/Cabanon"
       },
