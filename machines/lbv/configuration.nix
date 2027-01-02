@@ -43,6 +43,13 @@ in
   # adds "lbv.libr.fr lbv" to /etc/hosts so `hostname -f` resolves.
   networking.hostName = "lbv";
   networking.domain = "libr.fr";
+  # But not searched for other names: *.libr.fr answers for all of them, so a
+  # host without an IPv6 address, such as github.com, was also looked up as
+  # github.com.libr.fr, and reached our own server. Downloads from GitHub
+  # then failed on its certificate, and builds with them (2 January 2027).
+  networking.resolvconf.extraConfig = ''
+    domain_blacklist='libr.fr'
+  '';
 
   # Enable networking
   networking.networkmanager.enable = true;
